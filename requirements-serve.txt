@@ -1,0 +1,9 @@
+# Runtime image: no torch, no ultralytics. ONNX Runtime + numpy + OpenCV is the whole inference stack.
+numpy
+scipy
+opencv-python-headless
+onnxruntime
+fastapi
+uvicorn[standard]
+python-multipart
+gradio

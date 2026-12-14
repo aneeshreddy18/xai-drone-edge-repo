@@ -1,0 +1,16 @@
+data
+runs
+mlruns
+mlflow.db
+results
+notebooks
+tests
+*.pt
+models/*
+!models/fp32.onnx
+!models/fp32.explain.onnx
+!models/int8.onnx
+!models/int8.explain.onnx
+.git
+__pycache__
+*.egg-info

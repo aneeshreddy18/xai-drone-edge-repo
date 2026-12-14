@@ -1,0 +1,13 @@
+# Training / export / quantisation / experiments (Colab or workstation)
+numpy
+scipy
+pandas
+matplotlib
+pyyaml
+opencv-python-headless
+onnx
+onnxslim
+onnxruntime
+ultralytics
+mlflow
+pytest

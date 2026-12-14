@@ -1,0 +1,12 @@
+data/
+runs/
+mlruns/
+mlflow.db
+models/*.pt
+models/*.onnx
+__pycache__/
+*.egg-info/
+.pytest_cache/
+results/smoke/
+results/demo_coco/**/per_detection.csv
+*.part

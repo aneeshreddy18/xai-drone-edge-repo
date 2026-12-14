@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "edgexai"
+version = "0.1.0"
+description = "Does INT8 quantisation change what a drone object detector looks at? YOLOv8n + VisDrone + ONNX + explanation maps."
+requires-python = ">=3.9"
+dependencies = [
+  "numpy",
+  "opencv-python-headless",
+  "onnxruntime",
+  "scipy",
+]
+
+[project.optional-dependencies]
+train = ["ultralytics", "torch", "torchvision", "onnx", "onnxslim", "mlflow", "pandas", "matplotlib"]
+serve = ["fastapi", "uvicorn", "python-multipart", "gradio", "onnx"]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
