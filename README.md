@@ -187,9 +187,12 @@ GET  /demo                                                          Gradio: FP32
 ```
 
 ```bash
-make serve-models   # builds fp32.explain.onnx / int8.explain.onnx: the same models with P3/P4/P5 as extra outputs
+make download-models   # fetch the trained ONNX models from the GitHub Release (no training or GPU needed)
+make serve             # API on :8000, demo at http://localhost:8000/demo
 curl -F file=@drone.jpg "localhost:8000/detect?model=int8&explain=true"
 ```
+
+If you trained your own models instead, run `make serve-models` once first. It builds `fp32.explain.onnx` and `int8.explain.onnx` (the same models with P3/P4/P5 as extra outputs).
 
 Env: `FP32_MODEL`, `INT8_MODEL`, `ORT_THREADS`, `ENABLE_DEMO=0` to disable the UI.
 

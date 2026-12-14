@@ -14,7 +14,7 @@ CALIB     ?= percentile
 N_IMAGES  ?= 20
 N_MASKS   ?= 300
 
-.PHONY: help install test data train export quantize bench compare report serve-models serve docker mlflow-ui smoke clean
+.PHONY: help download-models install test data train export quantize bench compare report serve-models serve docker mlflow-ui smoke clean
 
 help:
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | sed 's/:.*##/\t/' | column -t -s "$$(printf '\t')"
@@ -43,13 +43,16 @@ bench: ## size / latency / mAP / fidelity, FP32 vs INT8
 compare: ## the research question: FP32 vs INT8 explanation maps (slow: ~2-3 min per image on 2 CPU cores)
 	$(PY) -m edgexai.compare --fp32 $(FP32) --int8 $(INT8) --images $(DATA)/images/val --n-images $(N_IMAGES) --n-masks $(N_MASKS) --out results/compare
 
+download-models: ## fetch the four ONNX models from the GitHub Release (no training needed)
+	python scripts/download_models.py
+
 serve-models: ## build the *.explain.onnx variants the API/demo need
 	$(PY) -m edgexai.explain.graph $(FP32) $(INT8)
 
-serve: serve-models ## API on :8000, Gradio demo at /demo
+serve: ## API on :8000, Gradio demo at /demo
 	FP32_MODEL=$(FP32) INT8_MODEL=$(INT8) uvicorn edgexai.serve.api:app --host 0.0.0.0 --port 8000
 
-docker: serve-models ## CPU-only runtime image (needs models/fp32*.onnx and models/int8*.onnx)
+docker: ## CPU-only runtime image (needs models/fp32*.onnx and models/int8*.onnx)
 	docker build -t drone-xai-edge .
 
 mlflow-ui:
